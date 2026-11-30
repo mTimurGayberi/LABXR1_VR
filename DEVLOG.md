@@ -119,5 +119,17 @@ A quick log of progress and updates. Please keep entries concise.
     * Fixed right hand mirrored transform issues (baked negative scale transforms, recalculated normals outside, mirrored vertex groups to `_r`).
     * Verified dual-hand finger articulation, grip curling, and gestures in VR headset.
 
+### 2026-11-30
+* **Mehmet Timur Gayberi (Lead Dev):**
+  * **Custom Astronaut Glove PBR Shading:**
+    * Created master material `M_CustomAstronautGlove` in `Content/_Shared/CustomHands/`.
+    * Wired BaseColor, Normal, and packed Occlusion/Roughness/Metallic (ORM) maps with linear color space (`sRGB = False`) on ORM.
+    * Assigned materials to `Left_Hand` and `Right_Hand` Skeletal Meshes with high-fidelity surface rendering in VR.
+  * **Modular VR Physical Push Button (`BP_ButtonBase`):**
+    * Created interactive base blueprint `Content/_Shared/BP_ButtonBase.uasset` with `FrameMesh`, `ButtonMesh`, and `ButtonCollision` overlap box.
+    * Implemented dual-hand identity detection (`HandRight` vs `HandLeft`) with `IsHandBusy` busy-check to ensure only free hands trigger presses.
+    * Added physical push displacement on $X$-axis (`PressDepth = 2.5 cm`), mechanical click audio feedback (`PressSound`), and directional controller haptics via `Play Haptic Effect`.
+    * Implemented spring-back return animation and event dispatcher `OnButtonPressed` / `OnButtonReleased`.
+    * Added 0.3s debounce protection on overlap release to eliminate physics contact chatter and button spamming.
 
 
