@@ -113,3 +113,8 @@ A quick log of progress and updates. Please keep entries concise.
 ### 2026-11-26
 * **Can Berk (Level Designer)**
   * Building A remade with Modular walls
+
+### 2026-11-30
+* **Can Berk (Level Designer)**
+  * Building B remade with Modular walls
+
