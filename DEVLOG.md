@@ -132,4 +132,13 @@ A quick log of progress and updates. Please keep entries concise.
     * Implemented spring-back return animation and event dispatcher `OnButtonPressed` / `OnButtonReleased`.
     * Added 0.3s debounce protection on overlap release to eliminate physics contact chatter and button spamming.
 
+### 2026-12-02
+* **Mehmet Timur Gayberi (Lead Dev):**
+  * **Custom VR Astronaut Flashlight (`BP_Flashlight`):**
+    * Cleaned and re-exported custom tactical flashlight mesh (`SM_Flashlight`, 1,511 tris, real-world `4x25x4` cm scale, Nanite disabled for VR performance).
+    * Created PBR materials `M_Flashlight_Body` and `M_Flashlight_Glass` with linear ORM channel packing (`sRGB = False`) and dynamic `EmissiveStrength` scalar parameter for glowing front lens feedback.
+    * Built `BP_Flashlight` actor with dynamic `SpotLight` (`FlashlightBeam`), `GlassMID` emissive toggle, click audio, directional haptics, and `0.25s` `Do Once` + `Delay` debounce cooldown.
+    * Integrated `BP_Flashlight` as `FlashlightSlot` `ChildActorComponent` on `BP_XRPawn` (`MotionControllerRightGrip`): holding Right Grip on an empty hand summons the flashlight, `IA_Interact` (`Started`) toggles the beam ON/OFF, and releasing Grip automatically switches OFF and stows the flashlight.
+    * Fixed dual-hand conflict in `IA_Grab_Right_Pressed` (`BP_GrabComponent → Is Held` check + `Try Grab` false fallback) so the right-hand flashlight summons reliably even while the left hand is carrying an Oxygen Tank.
+    * Removed placeholder `Toy_FlashLight` Fab assets.
 
