@@ -94,7 +94,25 @@ A quick log of progress and updates. Please keep entries concise.
 * **Can Berk (Level Designer)**
   * Progress on Building C, only the frame for now.
 
+### 2026-11-11
+* **Tomasz Pyka (Landscape design)**
+  * Started the landscape shape and basic texture
+
+### 2026-11-12
+* **Tomasz Pyka (Landscape design)**
+  * Experimented a bit more with landscape and light
+
+### 2026-11-21
+* **Can Berk (Level Designer)**
+  * Lighting + Building A floor 1 + Goodsky Asset
+
+### 2026-11-22
+* **Tomasz Pyka (Landscape design)**
+  * Worked on mountain range and some textures
+
 ### 2026-11-26
+* **Can Berk (Level Designer)**
+  * Building A remade with Modular walls
 * **Mehmet Timur Gayberi (Lead Dev):**
   * **Dynamic Carry Encumbrance (`BP_XRPawn`):**
     * Implemented pure function `GetSpeedMultiplier` querying `HeldComponentRight` and `HeldComponentLeft`.
@@ -120,6 +138,8 @@ A quick log of progress and updates. Please keep entries concise.
     * Verified dual-hand finger articulation, grip curling, and gestures in VR headset.
 
 ### 2026-11-30
+* **Can Berk (Level Designer)**
+  * Building B remade with Modular walls
 * **Mehmet Timur Gayberi (Lead Dev):**
   * **Custom Astronaut Glove PBR Shading:**
     * Created master material `M_CustomAstronautGlove` in `Content/_Shared/CustomHands/`.
@@ -141,4 +161,5 @@ A quick log of progress and updates. Please keep entries concise.
     * Integrated `BP_Flashlight` as `FlashlightSlot` `ChildActorComponent` on `BP_XRPawn` (`MotionControllerRightGrip`): holding Right Grip on an empty hand summons the flashlight, `IA_Interact` (`Started`) toggles the beam ON/OFF, and releasing Grip automatically switches OFF and stows the flashlight.
     * Fixed dual-hand conflict in `IA_Grab_Right_Pressed` (`BP_GrabComponent → Is Held` check + `Try Grab` false fallback) so the right-hand flashlight summons reliably even while the left hand is carrying an Oxygen Tank.
     * Removed placeholder `Toy_FlashLight` Fab assets.
+
 
