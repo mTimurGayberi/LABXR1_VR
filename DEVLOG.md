@@ -162,4 +162,14 @@ A quick log of progress and updates. Please keep entries concise.
     * Fixed dual-hand conflict in `IA_Grab_Right_Pressed` (`BP_GrabComponent → Is Held` check + `Try Grab` false fallback) so the right-hand flashlight summons reliably even while the left hand is carrying an Oxygen Tank.
     * Removed placeholder `Toy_FlashLight` Fab assets.
 
+### 2026-12-03
+* **Mehmet Timur Gayberi (Lead Dev):**
+  * **3D First-Person Astronaut Helmet Frame (`SM_HelmetFrame`):**
+    * Cleaned, scaled to real-world VR helmet dimensions (`~35 cm`), centered at eye-level origin, and exported custom first-person helmet frame (`base`, `around glass piece`, `top cylinder piece`) from artist's `.blend` file with Nanite and collision disabled.
+    * Mounted `SM_HelmetFrame` under `HelmetRoot` in `BP_XRPawn` (`Location (0, 0, -5)`, `NoCollision`, `Cast Shadow = False`) inheriting damped `RInterp To` rotational inertia lag.
+  * **Dynamic Stereo VR Comfort Tunneling Vignette (`M_VRComfortVignette` + `MPC_VRComfort`):**
+    * Built per-eye stereo-accurate Post-Process vignette material (`Scene Color After Tonemapping`) using `CameraVector → TransformVector (World → View Space) → Mask (RG) → VectorLength` and `SmoothStep` so the circular comfort tunnel aligns symmetrically across asymmetric VR headset lenses (Quest/Index/Vive).
+    * Added `MPC_VRComfort` (`VignetteRadius`, `VignetteSoftness`) driven smoothly via `FInterp To` (Speed `6.0`) in `BP_XRPawn` `Event Tick` linked to `IA_Move` (`bIsMoving`): smoothly tightens to `0.5` while walking and expands to `0.6` when standing still.
+
+
 
