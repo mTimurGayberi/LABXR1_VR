@@ -170,6 +170,15 @@ A quick log of progress and updates. Please keep entries concise.
   * **Dynamic Stereo VR Comfort Tunneling Vignette (`M_VRComfortVignette` + `MPC_VRComfort`):**
     * Built per-eye stereo-accurate Post-Process vignette material (`Scene Color After Tonemapping`) using `CameraVector → TransformVector (World → View Space) → Mask (RG) → VectorLength` and `SmoothStep` so the circular comfort tunnel aligns symmetrically across asymmetric VR headset lenses (Quest/Index/Vive).
     * Added `MPC_VRComfort` (`VignetteRadius`, `VignetteSoftness`) driven smoothly via `FInterp To` (Speed `6.0`) in `BP_XRPawn` `Event Tick` linked to `IA_Move` (`bIsMoving`): smoothly tightens to `0.5` while walking and expands to `0.6` when standing still.
+  * **Curved Sci-Fi Helmet Visor Glass (`SM_HelmetVisor`, `M_VisorGlass_Warp`, `MI_HelmetVisor`):**
+    * Exported and mounted `SM_HelmetVisor` cleanly inside `HelmetRoot` (`Location (0, 0, -5)`, `NoCollision`, `Cast Shadow = False`).
+    * Upgraded `M_VisorGlass_Warp` with `Two Sided` + `Surface ForwardShading` + `Index of Refraction` edge-only optical glass warp (`EdgeIOR`), frosted matte edge roughness, and live-tunable `MI_HelmetVisor` Material Instance.
+    * Generated seamless 1024×1024 sci-fi honeycomb normal (`T_VisorHex_N`) and line mask (`T_VisorHex_Mask`) textures driven by a physically-locked Local-Space `HexMask` (`TransformPosition World → Local`, `Mask (G, B)`, `VectorLength V2`) for glowing beveled hex edges with a crystal-clear center.
+  * **Curved Diegetic Visor HUD Base (`WBP_VisorHUD`):**
+    * Built `WBP_VisorHUD` (`1024×512`) using `ChakraPetch-Bold_Font` with stacked Top-Center live compass (`Txt_Cardinal` + rounded `Txt_Heading`).
+    * Mounted `VisorHUD` `Widget Component` inside `BP_XRPawn → HelmetRoot` using `Geometry Mode = Cylinder` (`Arc Angle = 65°`, `Blend Mode = Transparent`, `NoCollision`, `Cast Shadow = False`).
+    * Implemented decoupled `InitHUD(BP_PlayerStatsComponent)` + `0.05s` timer `RefreshHUD` loop wired once in `BP_XRPawn` `Event BeginPlay`.
+
 
 
 
