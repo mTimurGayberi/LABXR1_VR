@@ -179,6 +179,14 @@ A quick log of progress and updates. Please keep entries concise.
     * Mounted `VisorHUD` `Widget Component` inside `BP_XRPawn → HelmetRoot` using `Geometry Mode = Cylinder` (`Arc Angle = 65°`, `Blend Mode = Transparent`, `NoCollision`, `Cast Shadow = False`).
     * Implemented decoupled `InitHUD(BP_PlayerStatsComponent)` + `0.05s` timer `RefreshHUD` loop wired once in `BP_XRPawn` `Event BeginPlay`.
 
+### 2026-12-04
+* **Mehmet Timur Gayberi (Lead Dev):**
+  * **Visor Shader UV-Free Projection, Oval Framing & Anti-Glare Fix (`M_VisorGlass_Warp`, `MI_HelmetVisor`):**
+    * Switched honeycomb tiling from `TexCoord[0]` to Local-Space `Mask (G B)` projection so hexagonal micro-grid renders razor-sharp and distortion-free on `SM_HelmetVisor` without requiring Blender UV unwraps.
+    * Added vertical eye-level centering offset `(0.0, 0.18)` and wide-oval aspect scaling `(0.75, 1.35)` to `HexMask` so the clear central viewing zone matches the wide astronaut visor opening symmetrically top-to-bottom.
+    * Eliminated blinding close-range point-light glare and atmospheric haze on the visor center by zeroing center `Base Color`, `Specular` (`0.0 → EdgeSpecular`), `Metallic` (`0.0`), and `Opacity` (`0.0 → EdgeOpacity`) via `HexMask` and disabling `Apply Fogging`.
+
+
 
 
 
