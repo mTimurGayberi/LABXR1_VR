@@ -197,6 +197,8 @@ A quick log of progress and updates. Please keep entries concise.
     * Replaced temporary red `WidgetInteraction` debug lines (`Show Debug = False`) with sleek Unlit dual-hand fading ray stubs (`PointerRayLeft/Right`) and floating reticle dots (`PointerDotLeft/Right`).
     * Built reusable `UpdateHandPointer` function in `BP_XRPawn` with `Line Trace By Channel` (`Ignore Self = True`, ignoring `BP_XRPawn`, `VisorHUD`, `Helmet`, `VisorCurve`, and `FlashlightRef`) at `125 cm` gameplay grab range (`500 cm` in Main Menu).
     * Added automatic hand-busy hiding (hides pointer when carrying items or holding Flashlight) and live hover feedback (scales dot up and shifts color to Sci-Fi Cyan on `BP_GrabbableItem`, `BP_ButtonBase`, `BPI_Interact`, and pressable UI widgets).
+    * Polished `M_PointerRay` with dual-end `SmoothStep` fade-in/fade-out (`Opacity`) and a Soft White → Meta Quest Blue (`TipColor`) emissive gradient, plus smooth `FInterp To` hover ray extension (`0.20 → 0.55` scale with `X = FInterp * 50` base lock) in `UpdateHandPointer`.
+
 
 
 
