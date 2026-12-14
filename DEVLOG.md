@@ -187,6 +187,18 @@ A quick log of progress and updates. Please keep entries concise.
     * Eliminated blinding close-range point-light glare and atmospheric haze on the visor center by zeroing center `Base Color`, `Specular` (`0.0 → EdgeSpecular`), `Metallic` (`0.0`), and `Opacity` (`0.0 → EdgeOpacity`) via `HexMask` and disabling `Apply Fogging`.
     * Added exponential corner falloff (`Power` with `HexFalloffPower`) and a zero-draw-call 3D holographic depth ghost layer (`BumpOffset` parallax behind glass + `MipBias` GPU out-of-focus blur + `HoloGhostOpacity`), tuned for subtle dark-room lunar lighting.
 
+### 2026-12-14
+* **Mehmet Timur Gayberi (Lead Dev):**
+  * **Dynamic Diegetic Suit Status & Always-On-Top Visor HUD (`WBP_VisorHUD`, `MPC_VRComfort`, `M_VisorHUD_AlwaysOnTop`):**
+    * Built pure `GetStatusColor(Percent)` helper (`> 70%` Sci-Fi Blue, `30–70%` Warning Orange, `< 30%` Critical Red) and overall suit status formula `Min((O2 + Stamina + Battery) / 3, O2)` with `CInterp To` smooth fading driving both the 3D honeycomb visor (`MPC_VRComfort → OverallTint`) and Compass text.
+    * Calibrated `WBP_VisorHUD` & `VisorHUD` to `1024 × 768` VR aspect ratio with prototype sci-fi brackets, slanted bars, and circular compass; created `M_VisorHUD_AlwaysOnTop` (`Translucent`, `Disable Depth Test = True`, `Translucency Sort Priority = 10`) so HUD never clips behind walls.
+    * Cleared debug prints in `BP_PlayerStatsComponent` and suppressed runtime screen warnings cleanly via `DISABLEALLSCREENMESSAGES`.
+  * **Meta Quest-Style Dual Hand Pointers (`BP_XRPawn`, `M_PointerDot`, `M_PointerRay`):**
+    * Replaced temporary red `WidgetInteraction` debug lines (`Show Debug = False`) with sleek Unlit dual-hand fading ray stubs (`PointerRayLeft/Right`) and floating reticle dots (`PointerDotLeft/Right`).
+    * Built reusable `UpdateHandPointer` function in `BP_XRPawn` with `Line Trace By Channel` (`Ignore Self = True`, ignoring `BP_XRPawn`, `VisorHUD`, `Helmet`, `VisorCurve`, and `FlashlightRef`) at `125 cm` gameplay grab range (`500 cm` in Main Menu).
+    * Added automatic hand-busy hiding (hides pointer when carrying items or holding Flashlight) and live hover feedback (scales dot up and shifts color to Sci-Fi Cyan on `BP_GrabbableItem`, `BP_ButtonBase`, `BPI_Interact`, and pressable UI widgets).
+
+
 
 
 
