@@ -199,6 +199,15 @@ A quick log of progress and updates. Please keep entries concise.
     * Added automatic hand-busy hiding (hides pointer when carrying items or holding Flashlight) and live hover feedback (scales dot up and shifts color to Sci-Fi Cyan on `BP_GrabbableItem`, `BP_ButtonBase`, `BPI_Interact`, and pressable UI widgets).
     * Polished `M_PointerRay` with dual-end `SmoothStep` fade-in/fade-out (`Opacity`) and a Soft White → Meta Quest Blue (`TipColor`) emissive gradient, plus smooth `FInterp To` hover ray extension (`0.20 → 0.55` scale with `X = FInterp * 50` base lock) in `UpdateHandPointer`.
 
+### 2026-12-17
+* **Mehmet Timur Gayberi (Lead Dev):**
+  * **Pointer-Targeted Magnetic Grab (`BP_XRPawn`):**
+    * Upgraded `UpdateHandPointer` to output `HoveredGrabbable` (filtering out already-held items via `BP_GrabComponent → Is Held`), cached each frame on `Event Tick` (`HoveredGrabbableRight` / `HoveredGrabbableLeft`).
+    * Replaced legacy wide Sphere Traces in `IA_Grab_Right_Pressed` and `IA_Grab_Left_Pressed` with `? Is Valid` checks on `HoveredGrabbableRight` / `HoveredGrabbableLeft`, ensuring players always magnetically pull the exact item targeted by their Cyan pointer dot (and cleanly falling back to equipping the Flashlight when Right Grip is pressed in empty air).
+  * **Central Game Manager — Phase 1 (`BP_VRGameInstance`):**
+    * Added `bIsTransitioning` debounce guard on `TransitionToLevel` / `OnLevelLoadedFadeIn` alongside `StartGame`, `RestartCurrentLevel`, `GoToMainMenu`, and `QuitGameVR` lifecycle events for Main Menu and upcoming Pause Menu integration.
+
+
 
 
 
