@@ -199,6 +199,13 @@ A quick log of progress and updates. Please keep entries concise.
     * Added automatic hand-busy hiding (hides pointer when carrying items or holding Flashlight) and live hover feedback (scales dot up and shifts color to Sci-Fi Cyan on `BP_GrabbableItem`, `BP_ButtonBase`, `BPI_Interact`, and pressable UI widgets).
     * Polished `M_PointerRay` with dual-end `SmoothStep` fade-in/fade-out (`Opacity`) and a Soft White → Meta Quest Blue (`TipColor`) emissive gradient, plus smooth `FInterp To` hover ray extension (`0.20 → 0.55` scale with `X = FInterp * 50` base lock) in `UpdateHandPointer`.
 
+### 2026-12-18
+* **Mehmet Timur Gayberi (Lead Dev):**
+  * **Editor-Exposed VR Tuning Parameters (`BP_XRPawn`):**
+    * Exposed `VR | Pointer & Grab` (`GrabReachDistance`, `MenuPointerDistance = 800`, `RayLengthIdleCm`, `RayLengthHoverCm` with `BeginPlay` `WidgetInteraction` distance sync) and `VR | Stair & Slope Climbing` (`StepLookAheadCm`, `MaxStepUpHeightCm`, `MaxStepDownHeightCm`, `MinStepThresholdCm`, `StepSmoothSpeed`) as Instance Editable defaults.
+  * **Shared Lazy-Follow Floating UI Frame — Phase 2 (`BP_MenuBoard`, `L_MainMenu`):**
+    * Implemented reusable `SetMenuWidget` (`Create Widget` + `Set Widget`), pure `GetTargetMenuTransform`, `SnapInFrontOfPlayer`, and `Event Tick` horizontal yaw-only lazy-follow with `35°` dead-zone hysteresis, cancelable `FollowDelay` gaze timer (`OutOfViewTimer`), smooth `VInterp To`/`RInterp To` gliding, and calibrated `600 cm` follow distance.
+
 ### 2026-12-17
 * **Mehmet Timur Gayberi (Lead Dev):**
   * **Pointer-Targeted Magnetic Grab (`BP_XRPawn`):**
