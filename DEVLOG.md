@@ -199,6 +199,17 @@ A quick log of progress and updates. Please keep entries concise.
     * Added automatic hand-busy hiding (hides pointer when carrying items or holding Flashlight) and live hover feedback (scales dot up and shifts color to Sci-Fi Cyan on `BP_GrabbableItem`, `BP_ButtonBase`, `BPI_Interact`, and pressable UI widgets).
     * Polished `M_PointerRay` with dual-end `SmoothStep` fade-in/fade-out (`Opacity`) and a Soft White → Meta Quest Blue (`TipColor`) emissive gradient, plus smooth `FInterp To` hover ray extension (`0.20 → 0.55` scale with `X = FInterp * 50` base lock) in `UpdateHandPointer`.
 
+### 2026-12-30
+* **Mehmet Timur Gayberi (Lead Dev):**
+  * **Centralized Player State Machine (`E_VRGameState`, `BP_XRPawn`, `BP_PlayerStatsComponent`):**
+    * Created `E_VRGameState` (`MainMenu`, `Gameplay`, `Paused`, `GameEnd`) and `SetPlayerState(NewState)` on `BP_XRPawn` driving locomotion, pointer reach (`200 cm` ↔ `1000 cm`), `BP_PlayerStatsComponent.bIsPaused`, flashlight auto-stow + input guards (`IA_Grab_Right/Left_Pressed`, `IA_Interact`), and state-specific Helmet/Visor/VisorHUD visibility.
+    * Fixed dual-hand UI clicking interference (`WidgetInteractionRight/Left` `Pointer Index = 0 / 1`, `Interaction Distance = 1000`) and wired `OnLevelLoadedFadeIn` on `BP_XRPawn → Event BeginPlay` so `bIsTransitioning` cleanly resets on every level load.
+  * **In-Game Pause Menu, Circular Orbit Follow & CustomDepth Hand Cutout (`WBP_PauseMenu`, `BP_MenuBoard`, `M_MenuBoard_AlwaysOnTop`, `M_PointerDot`, `M_PointerRay`):**
+    * Built `WBP_PauseMenu` (`Continue`, `Restart Mission`, `Settings` placeholder, `Main Menu`, `Exit Game`) wired to `BP_XRPawn → TogglePauseMenu` and `BP_VRGameInstance` with `Do Once` + widget disable guards.
+    * Replaced legacy `VRTemplate` `BP_Menu` with Soft VR Pause (`IA_Menu_Toggle_Left/Right → Started` → `TogglePauseMenu`), spawning/reusing `BP_MenuBoard` at hallway-safe distance (`140–180 cm`, scaled) with zero-physics `Visibility`-only collision and `Set Actor Tick Enabled` sleep while hidden.
+    * Upgraded `BP_MenuBoard` lazy-follow from straight-line `VInterp To` to constant-radius `RInterp To` circular orbiting so turning `180°` never cuts across the player's face.
+    * Created `M_MenuBoard_AlwaysOnTop` (`Transparent`, `Disable Depth Test = True`, `Translucency Sort Priority = 20`) with a `SceneTexture:CustomDepth` vs `PixelDepth` hand cutout (`Render CustomDepth Pass = True` on `Left_Hand`/`Right_Hand`) and layered `M_PointerDot`/`M_PointerRay` at `Sort Priority = 30` so walls stay behind the menu while 3D astronaut gloves and laser pointers stay cleanly in front.
+
 ### 2026-12-18
 * **Mehmet Timur Gayberi (Lead Dev):**
   * **Editor-Exposed VR Tuning Parameters (`BP_XRPawn`):**
